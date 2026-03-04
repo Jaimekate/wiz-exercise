@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wiz
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: wiz-app
+  namespace: wiz
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wiz-app
+  namespace: wiz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wiz-app
+  template:
+    metadata:
+      labels:
+        app: wiz-app
+    spec:
+      serviceAccountName: wiz-app
+      containers:
+      - name: wiz-app
+        image: 296903956703.dkr.ecr.us-east-1.amazonaws.com/wiz-exercise-app:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: MONGO_URI
+          value: "mongodb://admin:WizExercise-ChangeMe!@10.0.1.141:27017/admin"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wiz-app-svc
+  namespace: wiz
+spec:
+  selector:
+    app: wiz-app
+  ports:
+  - port: 80
+    targetPort: 3000

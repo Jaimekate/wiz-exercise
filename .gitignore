@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+.terraform.lock.hcl
+.terraform.tfstate.lock.info
+terraform.tfstate
+terraform.tfstate.*
+*.tfstate
+*.tfstate.backup
+tfplan
+
+# SSH keys
+wiz-mongo-key
+wiz-mongo-key.*
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
