@@ -4,10 +4,14 @@ metadata:
   name: wiz
 ---
 apiVersion: v1
-kind: ServiceAccount
+kind: Secret
 metadata:
-  name: wiz-app
+  name: wiz-app-secrets
   namespace: wiz
+type: Opaque
+stringData:
+  MONGODB_URI: "mongodb://admin:REPLACE_ME@10.0.1.143:27017/admin"
+  SECRET_KEY: "REPLACE_ME"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -26,13 +30,13 @@ spec:
     spec:
       serviceAccountName: wiz-app
       containers:
-      - name: wiz-app
-        image: 296903956703.dkr.ecr.us-east-1.amazonaws.com/wiz-exercise-app:latest
-        ports:
-        - containerPort: 3000
-        env:
-        - name: MONGO_URI
-          value: "mongodb://admin:WizExercise-ChangeMe!@10.0.1.141:27017/admin"
+        - name: wiz-app
+          image: 565393060528.dkr.ecr.us-east-1.amazonaws.com/tasky-app:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: wiz-app-secrets
 ---
 apiVersion: v1
 kind: Service
@@ -43,5 +47,5 @@ spec:
   selector:
     app: wiz-app
   ports:
-  - port: 80
-    targetPort: 3000
+    - port: 80
+      targetPort: 8080
